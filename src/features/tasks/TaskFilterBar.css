@@ -1,0 +1,15 @@
+.task-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Search takes the slack; the selects stay a fixed-ish width */
+.task-filter-bar-search {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.task-filter-bar-select {
+  flex: 0 1 160px;
+}

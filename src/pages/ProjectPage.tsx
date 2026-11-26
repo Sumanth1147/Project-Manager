@@ -7,10 +7,22 @@ import './ProjectPage.css'
 import type { User } from '../types/user'
 import { KanbanBoard } from '../features/tasks/KanbanBoard'
 import { Avatar } from '../components/Avatar'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Modal } from '../components/Modal'
 import { CreateTaskForm } from '../features/tasks/CreateTaskForm'
 import { Button } from '../components/Button'
+import { TaskFilterBar } from '../features/tasks/TaskFilterBar'
+import {
+  filterTasks,
+  hasActiveFilters,
+  INITIAL_TASK_FILTERS,
+  type TaskFilters,
+} from '../features/tasks/taskFilters'
+import {
+  DEFAULT_TASK_SORT,
+  sortTasks,
+  type TaskSort,
+} from '../features/tasks/taskSort'
 import { mockTasks } from '../data/tasks'
 import type { Task, TaskStatus } from '../types/task'
 import type { CreateTaskValues } from '../features/tasks/validateTask'
@@ -20,6 +32,8 @@ export function ProjectPage() {
   const project = mockProjects.find((p) => p.id === projectId)
 
   const [isCreateOpen, setIsCreateOpen] = useState(false)
+  const [filters, setFilters] = useState<TaskFilters>(INITIAL_TASK_FILTERS)
+  const [sort, setSort] = useState<TaskSort>(DEFAULT_TASK_SORT)
   const [tasks, setTasks] = useState<Task[]>([])
   // Track which projectId the tasks belong to — avoids setState sync in the effect
   const [loadedProjectId, setLoadedProjectId] = useState<string | undefined>()
@@ -34,6 +48,14 @@ export function ProjectPage() {
 
     return () => clearTimeout(timer)
   }, [projectId])
+
+  // useMemo is a hook, so it has to sit above the guard below.
+  // Recomputes only when the task list, the filters or the sort change.
+  // sortTasks copies, so the state array is never sorted in place.
+  const visibleTasks = useMemo(
+    () => sortTasks(filterTasks(tasks, filters), sort),
+    [tasks, filters, sort],
+  )
 
   if (!project) {
     return (
@@ -51,6 +73,10 @@ export function ProjectPage() {
   const members = project.memberIds
     .map((id) => mockUsers.find((user) => user.id === id))
     .filter((user): user is User => user !== undefined)
+
+  // Three empty columns would not explain why - say it once instead
+  const noMatches =
+    !isLoading && hasActiveFilters(filters) && visibleTasks.length === 0
 
   const moveTask = (taskId: string, nextStatus: TaskStatus) => {
     setTasks((prev) =>
@@ -88,7 +114,7 @@ export function ProjectPage() {
   }
 
   return (
-    <section className="page">
+    <section className="page project-page">
       <header className="page-header">
         <div className="page-header-actions">
           <h2>{project.name}</h2>
@@ -128,7 +154,33 @@ export function ProjectPage() {
         </dl>
       </Card>
 
-      <KanbanBoard tasks={tasks} isLoading={isLoading} onMove={moveTask} />
+      <TaskFilterBar
+        filters={filters}
+        onChange={setFilters}
+        sort={sort}
+        onSortChange={setSort}
+      />
+
+      {noMatches ? (
+        <EmptyState
+          title="No matching tasks"
+          message="No tasks match the current search and filters."
+          action={
+            <Button
+              variant="secondary"
+              onClick={() => setFilters(INITIAL_TASK_FILTERS)}
+            >
+              Clear filters
+            </Button>
+          }
+        />
+      ) : (
+        <KanbanBoard
+          tasks={visibleTasks}
+          isLoading={isLoading}
+          onMove={moveTask}
+        />
+      )}
 
       <Modal
         isOpen={isCreateOpen}

@@ -1,3 +1,15 @@
+/* Spacing between the sections is the page's job, not each card's */
+.project-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Margins don't collapse in flex, so the header margin would add to the gap */
+.project-page .page-header {
+  margin-bottom: 0;
+}
+
 .project-detail-description {
   margin: 0 0 var(--space-1);
 }
