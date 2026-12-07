@@ -121,14 +121,14 @@ _All six Badge/token items raised 2 Sep were cleared on 4 Sep._
 
 ### Week 8 · 5–10 Oct — Phase 1: filters, dashboard, cleanup
 
-| Date   | Day | Planned step                                                                        | Actual step | Hrs | Note |
-| ------ | --- | ----------------------------------------------------------------------------------- | ----------- | --- | ---- |
-| 5 Oct  | Mon | S8.3 · Status + priority filters                                                    |             |     |      |
-| 6 Oct  | Tue | S8.4 · Sort dropdown                                                                |             |     |      |
-| 7 Oct  | Wed | S8.5 · `useDebounce` custom hook                                                    |             |     |      |
-| 8 Oct  | Thu | **Buffer** · office day                                                             |             |     |      |
-| 9 Oct  | Fri | S8.6 + S9 · Filters in URL params, dashboard stats                                  |             |     |      |
-| 10 Oct | Sat | S10 · Extract `useTasks`, ProfilePage, Phase 1 review · ☐ **Revision:** definitions |             |     |      |
+| Date   | Day | Planned step                                                                        | Actual step   | Hrs | Note |
+| ------ | --- | ----------------------------------------------------------------------------------- | ------------- | --- | ---- |
+| 5 Oct  | Mon | S8.3 · Status + priority filters                                                    |               |     |      |
+| 6 Oct  | Tue | S8.4 · Sort dropdown                                                                | **S8.4 done** |     |      |
+| 7 Oct  | Wed | S8.5 · `useDebounce` custom hook                                                    |               |     |      |
+| 8 Oct  | Thu | **Buffer** · office day                                                             |               |     |      |
+| 9 Oct  | Fri | S8.6 + S9 · Filters in URL params, dashboard stats                                  |               |     |      |
+| 10 Oct | Sat | S10 · Extract `useTasks`, ProfilePage, Phase 1 review · ☐ **Revision:** definitions |               |     |      |
 
 ### Week 9 · 12–17 Oct — Phase 2: backend
 

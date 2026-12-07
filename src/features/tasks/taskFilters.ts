@@ -36,6 +36,7 @@ export function filterTasks(tasks: Task[], filters: TaskFilters): Task[] {
     return tasks
   }
 
+  // Plain function, so no hooks here - the page debounces the search text
   const query = filters.search.trim().toLowerCase()
 
   return tasks.filter((task) => {
