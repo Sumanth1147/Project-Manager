@@ -1,0 +1,44 @@
+.dashboard-card {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-3);
+}
+
+.dashboard-card-item-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Selector must match the Link's class for the hover to apply */
+.dashboard-card-item-link:hover .dashboard-card-title {
+  color: var(--accent);
+}
+
+.dashboard-card-item {
+  height: 100%;
+  transition: border-color 0.15s ease;
+}
+
+.dashboard-card-item-link:hover .dashboard-card-item {
+  border-color: var(--accent);
+}
+
+.dashboard-card-item-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.dashboard-card-item-title {
+  margin: 0 0 var(--space-1);
+  font-size: 16px;
+  color: var(--text-heading);
+}
+
+.dashboard-card-item-description {
+  margin: 0 0 var(--space-2);
+}

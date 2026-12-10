@@ -1,0 +1,12 @@
+.dashboard-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  /* Let each project row fit its cards, including when they wrap. */
+  display: grid;
+  row-gap: var(--space-3);
+}
+
+.dashboard-list .dashboard-card-item-link > h2 {
+  margin: 0 0 var(--space-2);
+}

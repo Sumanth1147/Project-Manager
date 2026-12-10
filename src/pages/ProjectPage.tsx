@@ -26,8 +26,7 @@ import {
   writeParams,
 } from '../features/tasks/taskSearchParams'
 import { useDebounce } from '../hooks/useDebounce'
-import { mockTasks } from '../data/tasks'
-import type { Task, TaskStatus } from '../types/task'
+import { useTasks } from '../features/tasks/useTasks'
 import type { CreateTaskValues } from '../features/tasks/validateTask'
 
 export function ProjectPage() {
@@ -39,24 +38,12 @@ export function ProjectPage() {
   // The URL owns the applied filters, so a link reproduces the exact view
   const filters = readFilters(searchParams)
   const sort = readSort(searchParams)
+  const { tasks, isLoading, moveTask, createTask } = useTasks(projectId)
 
+  // Modal visibility is a UI decision, so it stays in the page
   const [isCreateOpen, setIsCreateOpen] = useState(false)
   // Only the raw text is local, so typing stays instant
   const [searchInput, setSearchInput] = useState(() => filters.search)
-  const [tasks, setTasks] = useState<Task[]>([])
-  // Track which projectId the tasks belong to — avoids setState sync in the effect
-  const [loadedProjectId, setLoadedProjectId] = useState<string | undefined>()
-  const isLoading = loadedProjectId !== projectId
-
-  // Fake the network delay so the loading UI is real
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setTasks(mockTasks.filter((task) => task.projectId === projectId))
-      setLoadedProjectId(projectId)
-    }, 800)
-
-    return () => clearTimeout(timer)
-  }, [projectId])
 
   const debouncedSearch = useDebounce(searchInput, 300)
 
@@ -153,38 +140,8 @@ export function ProjectPage() {
     setSearchParams(writeParams(INITIAL_TASK_FILTERS, sort), { replace: true })
   }
 
-  const moveTask = (taskId: string, nextStatus: TaskStatus) => {
-    setTasks((prev) =>
-      prev.map((task) =>
-        task.id === taskId
-          ? {
-              ...task,
-              status: nextStatus,
-              updatedAt: new Date().toISOString(),
-            }
-          : task,
-      ),
-    )
-  }
-
   const handleCreateTask = (values: CreateTaskValues) => {
-    const now = new Date().toISOString()
-
-    const task: Task = {
-      id: crypto.randomUUID(),
-      projectId: project.id,
-      title: values.title.trim(),
-      description: values.description.trim(),
-      status: values.status,
-      priority: values.priority,
-      //  Form fields are strings - convert back to the domain shape
-      assigneeId: values.assigneeId === '' ? null : values.assigneeId,
-      createdAt: now,
-      updatedAt: now,
-    }
-
-    // New task first so it is visible without scrolling
-    setTasks((prev) => [task, ...prev])
+    createTask(values)
     setIsCreateOpen(false)
   }
 
