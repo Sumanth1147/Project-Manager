@@ -12,6 +12,12 @@
   flex-shrink: 0;
 }
 
+.avatar-lg {
+  width: 72px;
+  height: 72px;
+  font-size: 24px;
+}
+
 .avatar-md {
   width: 32px;
   height: 32px;

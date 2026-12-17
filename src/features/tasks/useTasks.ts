@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { mockTasks } from '../../data/tasks'
 import type { Task, TaskStatus } from '../../types/task'
 import type { CreateTaskValues } from './validateTask'
+import { addTask, updateTaskStatus } from './taskStore'
 
 export function useTasks(projectId: string | undefined) {
   const [tasks, setTasks] = useState<Task[]>([])
@@ -20,13 +21,17 @@ export function useTasks(projectId: string | undefined) {
   }, [projectId])
 
   const moveTask = (taskId: string, nextStatus: TaskStatus) => {
+    const updatedAt = new Date().toISOString()
+
+    updateTaskStatus(taskId, nextStatus, updatedAt)
+
     setTasks((prev) =>
       prev.map((task) =>
         task.id === taskId
           ? {
               ...task,
               status: nextStatus,
-              updatedAt: new Date().toISOString(),
+              updatedAt,
             }
           : task,
       ),
@@ -53,6 +58,9 @@ export function useTasks(projectId: string | undefined) {
       createdAt: now,
       updatedAt: now,
     }
+
+    // add tasks to the shared store do task page can find it
+    addTask(task)
 
     // New task first so it is visible without scrolling
     setTasks((prev) => [task, ...prev])

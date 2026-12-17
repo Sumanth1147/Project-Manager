@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 import { cn } from '../../lib/cn'
 import './Avatar.css'
 
-type AvatarSize = 'md' | 'sm'
+type AvatarSize = 'lg' | 'md' | 'sm'
 
 interface AvatarProps extends ComponentProps<'span'> {
   name: string

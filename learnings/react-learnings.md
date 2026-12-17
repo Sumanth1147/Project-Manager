@@ -31,6 +31,11 @@
 - React 19: pass `ref` like any other prop. Skip `forwardRef` on new components.
 - Older tutorials/SO still show `forwardRef` — that’s the workaround, not the current API.
 
+## Shared data across pages
+
+- Component state resets on every mount/navigation, so changes are lost when you leave the page.
+- Save shared changes in a module-level store (e.g. `taskStore`) next to `setState`, so every page reads the same data.
+
 ## `createPortal`
 
 - Renders DOM elsewhere (usually `document.body`) while the component stays in the React tree you wrote.
